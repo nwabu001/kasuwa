@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Amplify Gen 3: local state, secrets and adapter output are never committed
+.secrets/
+amplify.local.json
+/.amplify/
+
+# env files
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

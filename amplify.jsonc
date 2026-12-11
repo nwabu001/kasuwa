@@ -1,0 +1,26 @@
+// Amplify Gen 3 app configuration for Kasuwa.
+// Docs: the aws-amplify agent skill (Agent Toolkit for AWS), references/core-app.md and backend-*.md.
+// Environment variables and secrets never go in this file: use `aws amplifygen3 var set`.
+{
+  "name": "kasuwa",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // Single-page app: deep links such as /customers/123 are served index.html.
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "Kasuwa",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 8
+      }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
