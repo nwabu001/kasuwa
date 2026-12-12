@@ -47,7 +47,7 @@ This starts Postgres, auth and the Data API, applies `migrations/`, and starts t
 
 ## Push to Codeberg
 
-The code lives at https://codeberg.org/nwabu001/kasuwa (remote `origin`). Do not use GitHub: the owner's GitHub accounts are suspended. The repo-local git identity is `nwabu001` / `nwabu001@noreply.codeberg.org`. The repository starts **private**; the judges need to reach it, so it must be made public before submitting, and only on the user's yes.
+The code lives at https://codeberg.org/nwabu001/kasuwa (remote `origin`). Do not use GitHub: the owner's GitHub accounts are suspended. The repo-local git identity is `nwabu001` / `nwabu001@noreply.codeberg.org`. The repository is **public** (made public on the user's request, 2026-12-12) so the judges can reach it. Never commit anything private to it.
 
 ```bash
 git status                     # check that nothing secret is staged
