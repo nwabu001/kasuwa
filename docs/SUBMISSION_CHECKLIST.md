@@ -15,7 +15,7 @@ Read the official Rules tab yourself before submitting: eligibility (18 or older
 
 - [ ] **Amplify skill proof.** The aws-amplify skill installed from the Agent Toolkit for AWS and used to build the app. Screenshots in `docs/evidence/` (see `docs/AMPLIFY_SKILL.md`).
 - [ ] **Deployed on AWS Amplify**, on the free tier, at a public URL that stays live through judging.
-- [ ] **GitHub repository** with the code and README, reachable by the judges.
+- [ ] **Code repository** with the code and README, reachable by the judges. The code is on Codeberg (https://codeberg.org/nwabu001/kasuwa), private until you make it public. The rules say "GitHub repo": check with the organisers (Discussion tab) that a public Codeberg link is accepted.
 - [ ] **Demo video under 3 minutes** (script: `docs/VIDEO_SCRIPT.md`).
 - [ ] **Article of 500 words or more** covering: an overview of the build, the problem, an "aha" moment, a tip or resource, lessons learned, and the cost to run (draft: `docs/ARTICLE.md`).
 - [ ] **One category tag**: #social-good or #commercial-potential suit Kasuwa best (others: #workplace-efficiency, #daily-life-enhancement, #personal-expression).

@@ -12,6 +12,11 @@
   Built with AWS Amplify Gen 3 for the <b>Amplify Your Ideas</b> hackathon.
 </p>
 
+<p align="center">
+  <b>Live app:</b> not deployed yet (the Amplify URL goes here after <code>aws amplifygen3 deploy</code>) ·
+  <b>Code:</b> <a href="https://codeberg.org/nwabu001/kasuwa">codeberg.org/nwabu001/kasuwa</a>
+</p>
+
 ---
 
 ## The problem
@@ -135,7 +140,7 @@ Kasuwa runs on the free **Amplify Basic plan**. Amplify Gen 3 is part of the AWS
    Amplify reads `amplify.jsonc`, creates the Postgres backend on the first deploy, applies `migrations/`, runs `npm ci` and `npm run build`, and prints the app's URL. The very first deploy can wait in `Queued` while the database is created; `aws amplifygen3 app get --app kasuwa` shows its status. After migrations, the deploy runs a security lint and prints any finding as a `Warning:` line.
 4. Open the URL on a phone, create an account, and record a sale. Turn on airplane mode, record another, then turn it off and watch it back up.
 5. When the preview works, deploy production: `aws amplifygen3 deploy -e production`.
-6. Optional: deploy on every push to GitHub with `aws amplifygen3 app edit --git . --git-branch main`. Do the first deploy with the CLI as above, because a git push alone does not create the backend.
+6. Deploy updates the same way, with `aws amplifygen3 deploy` from your machine. The code is hosted on Codeberg, which Amplify Hosting cannot connect to, so deploys go through the CLI rather than on every git push. (If you host a mirror on GitHub, GitLab or Bitbucket, `aws amplifygen3 app edit --git . --git-branch main` can deploy on every push; do the first deploy with the CLI, because a git push alone does not create the backend.)
 
 The publishable key in the browser only grants the anonymous role, and row level security protects every row. Nothing that bypasses it is ever shipped to the browser.
 

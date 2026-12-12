@@ -4,7 +4,7 @@ Kasuwa is a voice-first credit book for market traders: a React 19 + Vite + Type
 
 ## Ground rules
 
-- Ask the user before every step that publishes, deploys, spends money or reaches outside this machine: `git push`, creating a GitHub repository, `aws amplifygen3 deploy`, connecting git to Amplify, and above all `aws amplifygen3 deploy -e production`. Say what each one does first.
+- Ask the user before every step that publishes, deploys, spends money or reaches outside this machine: `git push`, creating a remote repository, `aws amplifygen3 deploy`, connecting git to Amplify, and above all `aws amplifygen3 deploy -e production`. Say what each one does first.
 - Never commit `.secrets/`, `amplify.local.json`, `.amplify/` or `.env` files. They are in `.gitignore`; keep them there.
 - Never edit a migration in `migrations/` that has been applied. Schema changes are new files (`aws amplifygen3 local migration create --description <what>`), and each new table gets its grants, `enable row level security` and policies in the same file.
 - Keep `amplify.jsonc` free of trailing commas: Amplify refuses the file with one. Prettier is told to skip it.
@@ -45,15 +45,13 @@ aws amplifygen3 local run
 
 This starts Postgres, auth and the Data API, applies `migrations/`, and starts the Vite dev server with `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY`. Start the app only this way when you need the backend: the local backend trusts only the dev server it starts. Run it in the background and wait for the dev server's ready line. Local emails go to the Mailpit inbox it prints.
 
-## Push to GitHub
+## Push to Codeberg
 
-Only after the user says yes, and with the repository name and visibility they choose. The hackathon needs the repository to be reachable by the judges, so it is usually public.
+The code lives at https://codeberg.org/nwabu001/kasuwa (remote `origin`). Do not use GitHub: the owner's GitHub accounts are suspended. The repo-local git identity is `nwabu001` / `nwabu001@noreply.codeberg.org`. The repository starts **private**; the judges need to reach it, so it must be made public before submitting, and only on the user's yes.
 
 ```bash
-git commit --amend --reset-author --no-edit   # optional: make the first commit yours (it was made by Claude)
 git status                     # check that nothing secret is staged
-gh repo create <name> --public --source . --remote origin
-git push -u origin main
+git push origin main
 ```
 
 ## Deploy to AWS Amplify
@@ -72,7 +70,7 @@ aws amplifygen3 deploy                     # preview environment; prints the URL
 - Take the app's URL from the CLI output, never from a template.
 - Test the preview on a phone: create an account, add a sale, go offline, add another, reconnect, check both sync.
 - Production only on the user's own yes: `aws amplifygen3 deploy -e production`.
-- Optional, after the first CLI deploy: deploy on every push with `aws amplifygen3 app edit --git . --git-branch main` (the CLI prints a link to connect GitHub to Amplify if needed).
+- Optional, after the first CLI deploy: deploy on every push with `aws amplifygen3 app edit --git . --git-branch main` (Amplify Hosting cannot connect to Codeberg, so this needs a GitHub, GitLab or Bitbucket mirror; otherwise deploy each update with the CLI).
 
 ## Code map
 
