@@ -45,9 +45,9 @@ aws amplifygen3 local run
 
 This starts Postgres, auth and the Data API, applies `migrations/`, and starts the Vite dev server with `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY`. Start the app only this way when you need the backend: the local backend trusts only the dev server it starts. Run it in the background and wait for the dev server's ready line. Local emails go to the Mailpit inbox it prints.
 
-## Push to Codeberg
+## Push to GitHub
 
-The code lives at https://codeberg.org/nwabu001/kasuwa (remote `origin`). Do not use GitHub: the owner's GitHub accounts are suspended. The repo-local git identity is `nwabu001` / `nwabu001@noreply.codeberg.org`. The repository is **public** (made public on the user's request, 2026-12-12) so the judges can reach it. Never commit anything private to it.
+The code lives at https://github.com/nwabu001/kasuwa (remote `origin`). The old copy on Codeberg is remote `codeberg`. The repo-local git identity is `nwabu001` / `nwabu001@users.noreply.github.com`. The repository is **public** (made public on the user's request, 2026-12-12) so the judges can reach it. Never commit anything private to it.
 
 ```bash
 git status                     # check that nothing secret is staged
@@ -70,7 +70,7 @@ aws amplifygen3 deploy                     # preview environment; prints the URL
 - Take the app's URL from the CLI output, never from a template.
 - Test the preview on a phone: create an account, add a sale, go offline, add another, reconnect, check both sync.
 - Production only on the user's own yes: `aws amplifygen3 deploy -e production`.
-- Optional, after the first CLI deploy: deploy on every push with `aws amplifygen3 app edit --git . --git-branch main` (Amplify Hosting cannot connect to Codeberg, so this needs a GitHub, GitLab or Bitbucket mirror; otherwise deploy each update with the CLI).
+- Optional, after the first CLI deploy: deploy on every push with `aws amplifygen3 app edit --git . --git-branch main` (or deploy each update with the CLI).
 
 ## Code map
 
